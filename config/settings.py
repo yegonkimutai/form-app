@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-yazne_@jniry%7dky7_&1cnqj6yr3j%oijwfxd@cl==5ihhydt
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['data-app-atow.onrender.com']
+ALLOWED_HOSTS = ['data-app-atow.onrender.com', '127.0.0.1']
 
 
 # Application definition
