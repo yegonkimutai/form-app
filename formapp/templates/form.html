@@ -1,0 +1,50 @@
+{% load widget_tweaks %}
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Yunting Form</title>
+
+    <style>
+        body { background:#e0e0e0; font-family:Arial; padding:20px; }
+        .box { width:450px; margin:auto; background:white; padding:25px; border-radius:8px; }
+
+        .form-input {
+            width:100%; height:45px; padding-left:10px;
+            border:1px solid #ccc; border-radius:5px; margin-bottom:12px;
+            font-size:16px;
+        }
+
+        .submit-btn {
+            width:100%; height:50px; background:#007bff;
+            border:none; color:white; font-size:18px;
+            border-radius:6px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="box">
+    <img src="/static/logo.png" style="width:180px; display:block; margin:auto;">
+    <br>
+
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.jingli|attr:"placeholder:经理" }}
+        {{ form.kehu|attr:"placeholder:客户" }}
+        {{ form.gonghao|attr:"placeholder:工号" }}
+        {{ form.taocan|attr:"placeholder:套餐" }}
+        {{ form.laiyuan|attr:"placeholder:来源" }}
+        {{ form.zhuka|attr:"placeholder:主卡" }}
+        {{ form.yuyue|attr:"placeholder:预约" }}
+
+        <label>{{ form.images.label }}</label>
+        {{ form.images }}
+
+        <input type="text" value="{{ now|date:'Y-m-d H:i' }}" class="form-input" disabled>
+
+        <button type="submit" class="submit-btn">提交</button>
+    </form>
+</div>
+</body>
+</html>
