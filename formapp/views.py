@@ -25,3 +25,14 @@ def submit_form(request):
 
 def success(request):
     return render(request, "success.html")
+
+
+def test_form(request):
+    if request.method == "POST":
+        form = CustomerFormForm(request.POST)
+        if form.is_valid():
+            # do nothing special – just confirm it's valid
+            return render(request, "test_success.html", {"form": form})
+    else:
+        form = CustomerFormForm()
+    return render(request, "test_form.html", {"form": form})

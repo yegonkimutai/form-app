@@ -22,4 +22,5 @@ urlpatterns = [
     path('admin/', admin.site.urls),
     path('', views.submit_form, name='submit_form'),
     path('success/', views.success, name='success'),
+    path("test-form/", views.test_form, name="test_form"),
 ]
